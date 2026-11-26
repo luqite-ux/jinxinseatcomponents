@@ -105,6 +105,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {process.env.NODE_ENV === 'production' && !isPreview && <Analytics />}
+        <script
+          async
+          src={`https://admin.globle-trade.com/api/public/analytics.js?tenantId=${encodeURIComponent(process.env.NEXT_PUBLIC_TENANT_ID || "d189a65a-480c-4800-ab12-ac21a9d724d7")}`}
+        />
       </body>
     </html>
   )
